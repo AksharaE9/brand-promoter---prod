@@ -371,6 +371,7 @@ function buildCandidateWhere(orgId, filters = {}, user = null, q = '') {
         { fullName: { contains: searchTerm, mode: 'insensitive' } },
         { email: { contains: searchTerm, mode: 'insensitive' } },
         { phone: { contains: searchTerm } },
+        { customFields: { path: ['name_as_in_notes'], string_contains: searchTerm } },
       ],
     });
   }
@@ -468,7 +469,7 @@ async function fetchCandidateChunk({ orgId, filters = {}, user = null, search = 
     if (searchTerm) {
       const pIdx = params.length + 1;
       params.push(`%${searchTerm}%`);
-      whereClauses.push(`(c."fullName" ILIKE $${pIdx} OR c.email ILIKE $${pIdx} OR c.phone ILIKE $${pIdx})`);
+      whereClauses.push(`(c."fullName" ILIKE $${pIdx} OR c.email ILIKE $${pIdx} OR c.phone ILIKE $${pIdx} OR (c."customFields"->>'name_as_in_notes') ILIKE $${pIdx})`);
     }
 
     const matchBand = (filters.matchBand || '').trim();
