@@ -18,6 +18,7 @@ export const enterpriseNavItems = [
   { key: 'posted',     label: 'Posted',               href: '/posted',                  icon: 'folder',         roles: ALL_ROLES },
 
   { key: 'analytics',  label: 'Analytics',            href: '/analytics',               icon: 'bar_chart',      roles: ['SUPER_ADMIN'] },
+  { key: 'imports',    label: 'Import Interviews',    href: '/imports/interviews',      icon: 'upload_file',    roles: ['SUPER_ADMIN', 'ADMIN'] },
   { key: 'reports',    label: 'Reports',              href: '/reports',                 icon: 'description',    roles: ['SUPER_ADMIN'] },
   { key: 'audit',      label: 'Audit Logs',           href: '/audit',                   icon: 'policy',         roles: ['SUPER_ADMIN'] },
   { key: 'pool',       label: 'Team',                 href: '/team',                    icon: 'groups',         roles: ['SUPER_ADMIN'] },

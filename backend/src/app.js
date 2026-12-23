@@ -280,6 +280,7 @@ app.use('/api/posted-files', apiLimiter, cc(0), require('./modules/posted-files/
 app.use('/api/analytics', analyticsLimiter, cc(0), require('./modules/analytics/routes'));
 app.use('/api/scheduling', apiLimiter, cc(0), schedulingRoutes);
 app.use('/api/quality-checks', apiLimiter, cc(0), require('./modules/quality-check/routes'));
+app.use('/api/imports', apiLimiter, cc(0), require('./modules/imports/routes'));
 
 // ── Resume Parsing & JD Match Scoring ──────────────────────────────────────
 app.use('/api/matching', apiLimiter, cc(0), require('./modules/matching/routes'));

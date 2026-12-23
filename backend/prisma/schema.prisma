@@ -474,6 +474,7 @@ model Interview {
   voiceRecordingUrl    String?
   round1SMSAlertSent   Boolean        @default(false)
   round2EmailAlertSent Boolean        @default(false)
+  importKey            String?        @unique @map("import_key")
 
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
@@ -1312,5 +1313,52 @@ model IntegrationSyncState {
   updatedAt             DateTime  @updatedAt @map("updated_at")
 
   @@map("integration_sync_states")
+}
+
+// ─────────────────────────────────────────────
+// Reusable Interview Batch Imports
+// ─────────────────────────────────────────────
+
+model ImportBatch {
+  id             String      @id @default(cuid())
+  sourceName     String      @map("source_name")
+  fileSha256     String      @map("file_sha256")
+  status         String
+  rowCount       Int         @map("row_count")
+  summary        Json?
+  createdBy      String?     @map("created_by")
+  organizationId String      @default("defaultOrg") @map("organization_id")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  committedAt    DateTime?   @map("committed_at")
+  rolledBackAt   DateTime?   @map("rolled_back_at")
+
+  rows           ImportRow[]
+
+  @@index([status, createdAt(sort: Desc)], map: "idx_import_batches_status")
+  @@map("import_batches")
+}
+
+model ImportRow {
+  id            String      @id @default(cuid())
+  batchId       String      @map("batch_id")
+  importKey     String      @map("import_key")
+  raw           Json
+  action        String
+  reason        String?
+  resolution    String?
+  candidateId   String?     @map("candidate_id")
+  applicationId String?     @map("application_id")
+  interviewId   String?     @map("interview_id")
+  feedbackId    String?     @map("feedback_id")
+  beforeState   Json?       @map("before_state")
+  afterState    Json?       @map("after_state")
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  batch         ImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, importKey])
+  @@index([batchId], map: "idx_import_rows_batch_id")
+  @@index([importKey], map: "idx_import_rows_import_key")
+  @@map("import_rows")
 }
 

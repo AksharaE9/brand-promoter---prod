@@ -24,6 +24,7 @@ const Settings            = lazyWithRetry(() => import('./pages/Settings'),     
 const PublicCareers       = lazyWithRetry(() => import('./pages/PublicCareers'),                  'PublicCareers');
 const Team                = lazyWithRetry(() => import('./pages/Team'),                           'Team');
 const Drives              = lazyWithRetry(() => import('./pages/Drives'),                         'Drives');
+const ImportInterviews    = lazyWithRetry(() => import('./pages/ImportInterviews'),               'ImportInterviews');
 const WorkspaceSelector   = lazyWithRetry(() => import('./pages/WorkspaceSelector'),              'WorkspaceSelector');
 const SchedulingPage      = lazyWithRetry(() => import('./pages/Scheduling/SchedulingPage'),      'SchedulingPage');
 const MemberProfilePage   = lazyWithRetry(() => import('./pages/Scheduling/MemberProfilePage'),  'MemberProfilePage');
@@ -125,6 +126,7 @@ function AppRoutes() {
       <Route path="/scheduling"                element={protectedElement(<SchedulingPage />)} />
       <Route path="/scheduling/members/:memberId" element={protectedElement(<MemberProfilePage />)} />
       <Route path="/drives"                    element={protectedElement(<Drives />)} />
+      <Route path="/imports/interviews"        element={protectedElement(<ImportInterviews />, ['SUPER_ADMIN', 'ADMIN'])} />
       <Route path="/posted"                    element={protectedElement(<Posted />)} />
       <Route path="/sourcing"                  element={protectedElement(<Sourcing />)} />
       <Route path="/referrals"                 element={protectedElement(<Referrals />)} />
