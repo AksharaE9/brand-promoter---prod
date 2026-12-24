@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import EnterpriseLayout, { EnterpriseSidebar, EnterpriseTopbar } from '../components/EnterpriseLayout';
@@ -6,7 +6,7 @@ import { PageEnter } from '../components/PageMotion';
 import UserChip from '../components/UserChip';
 import NotificationBell from '../components/NotificationBell';
 import { enterpriseFooterLinks, enterpriseNavItems } from '../config/enterpriseNav';
-import { apiGet, apiPost, buildApiUrl, getToken } from '../lib/api';
+import { apiGet, apiPost, apiPatch, buildApiUrl, getStoredToken, downloadAuthenticatedFile } from '../lib/api';
 import { IMPORT_INVALIDATION_KEYS } from '../config/queryKeys';
 
 const ACTION_BADGE = {
@@ -71,7 +71,7 @@ export default function ImportInterviews() {
       formData.append('file', file);
       const res = await fetch(buildApiUrl('/imports/interviews/preview'), {
         method: 'POST',
-        headers: { Authorization: `Bearer ${getToken()}` },
+        headers: { Authorization: `Bearer ${getStoredToken()}` },
         body: formData,
       });
       const json = await res.json();
@@ -90,16 +90,7 @@ export default function ImportInterviews() {
     if (!activeBatch) return;
     setError('');
     try {
-      const res = await fetch(buildApiUrl(`/imports/${activeBatch.id}/rows/${rowId}`), {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${getToken()}`,
-        },
-        body: JSON.stringify({ resolution, candidateId }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.success) throw new Error(json.error || 'Failed to resolve conflict');
+      await apiPatch(`/imports/${activeBatch.id}/rows/${rowId}`, { resolution, candidateId });
       setBanner(`Row resolved as ${resolution}`);
       await loadBatchDetail(activeBatch.id);
     } catch (err) {
@@ -181,14 +172,13 @@ export default function ImportInterviews() {
             </p>
           </div>
           {activeBatch && (
-            <a
-              href={buildApiUrl(`/imports/${activeBatch.id}/report.csv`)}
+            <button
+              type="button"
+              onClick={() => downloadAuthenticatedFile(`/imports/${activeBatch.id}/report.csv`, `import-report-${activeBatch.id}.csv`)}
               className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
-              target="_blank"
-              rel="noreferrer"
             >
               Download Report CSV
-            </a>
+            </button>
           )}
         </div>
 
