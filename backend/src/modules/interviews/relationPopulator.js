@@ -1,6 +1,7 @@
 'use strict';
 const l1 = require('../../utils/l1Cache');
 const prisma = require('../../config/db');
+const { stripRestrictedFormFields } = require('../imports/noteParser');
 
 const ENTITY_TTL    = 600 * 1000;    // 10 minutes in ms
 const ENTITY_PREFIX = 'entity:';
@@ -108,6 +109,7 @@ async function populateInterviewRelations(rounds, currentUser = null, opts = {})
 
       return {
         ...round,
+        interviewForm: stripRestrictedFormFields(round.interviewForm, currentUser?.role),
         // Lean candidate shape — only what the list sidebar uses
         candidate: round.candidateName
           ? { id: round.candidateId, fullName: round.candidateName }
@@ -440,6 +442,7 @@ async function populateInterviewRelations(rounds, currentUser = null, opts = {})
 
     return {
       ...round,
+      interviewForm: stripRestrictedFormFields(round.interviewForm, currentUser?.role),
       candidateId,
       jobId,
       candidate,

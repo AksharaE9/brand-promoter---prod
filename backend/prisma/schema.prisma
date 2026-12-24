@@ -475,6 +475,7 @@ model Interview {
   round1SMSAlertSent   Boolean        @default(false)
   round2EmailAlertSent Boolean        @default(false)
   importKey            String?        @unique @map("import_key")
+  interviewForm        Json?          @map("interview_form")
 
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt

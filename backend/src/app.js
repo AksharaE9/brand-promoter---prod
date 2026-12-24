@@ -281,6 +281,7 @@ app.use('/api/analytics', analyticsLimiter, cc(0), require('./modules/analytics/
 app.use('/api/scheduling', apiLimiter, cc(0), schedulingRoutes);
 app.use('/api/quality-checks', apiLimiter, cc(0), require('./modules/quality-check/routes'));
 app.use('/api/imports', apiLimiter, cc(0), require('./modules/imports/routes'));
+app.use('/api/interview-notes', apiLimiter, cc(0), require('./modules/imports/interviewNotesRoutes'));
 
 // ── Resume Parsing & JD Match Scoring ──────────────────────────────────────
 app.use('/api/matching', apiLimiter, cc(0), require('./modules/matching/routes'));
